@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Special Letter For You 🌸</title>
+<meta name="claude:search" content="A wedding flower girl proposal invitation shown as a clickable envelope. Opening it reveals a heartfelt letter, then the question 'Will you be my flower girl?' with Yes and No buttons where No makes Yes grow, and a playful terms and conditions card. Powder blue, silver gray and rust orange look, similar to a digital wedding proposal card.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d6eaf4;--bg2:#e9edf0;--ink:#3b4650;--accent:#b7410e;--paper:#fbfcfd;--env:#b0d4e3;--env2:#c0c6cc;--shadow:rgba(70,90,110,.3);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Lora',Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.petal{position:fixed;top:-30px;font-size:22px;opacity:.7;animation:fall linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#stage{position:relative;z-index:1;text-align:center;width:100%;max-width:340px}
+.hint{font-family:'Parisienne',cursive;font-size:30px;margin-bottom:18px;color:var(--accent)}
+.envelope{position:relative;width:300px;max-width:100%;height:200px;margin:0 auto;cursor:pointer;background:var(--env);border-radius:6px;box-shadow:0 12px 28px var(--shadow);transition:transform .3s,opacity .6s;animation:bob 2.5s ease-in-out infinite}
+.envelope:hover{transform:scale(1.04)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.flap{position:absolute;top:0;left:0;width:100%;height:110px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.front{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:6px}
+.seal{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-size:34px;z-index:4;transition:opacity .3s}
+.envelope.open{animation:none;opacity:0;transform:scale(.9) translateY(30px)}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+#letter{display:none;position:relative;z-index:1;width:100%;max-width:560px;background:var(--paper);border-radius:14px;padding:30px 24px;box-shadow:0 14px 34px var(--shadow);text-align:left;line-height:1.7;font-size:16px;border-top:6px solid var(--accent);animation:rise .9s ease}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+#letter p{margin:0 0 14px}
+.to,.from{font-family:'Parisienne',cursive;font-size:32px;color:var(--accent)}
+.q{text-align:center;font-family:'Parisienne',cursive;font-weight:400;font-size:34px;line-height:1;color:var(--accent);margin:22px 0 10px}
+.btns{display:flex;justify-content:center;align-items:center;gap:16px;min-height:120px;flex-wrap:wrap;margin:8px 0 16px}
+button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer;transition:transform .25s,font-size .25s,padding .25s}
+#yes{background:var(--accent);color:#fff;padding:12px 30px;font-size:18px;box-shadow:0 6px 16px var(--shadow)}
+#no{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 24px;font-size:16px}
+.sig{text-align:right;line-height:1.1}
+.overlay{position:fixed;inset:0;background:rgba(25,35,45,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.card{background:var(--paper);color:var(--ink);max-width:460px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:26px 22px;text-align:left;animation:rise .6s}
+.card h2{font-family:'Parisienne',cursive;color:var(--accent);font-size:36px;margin:0 0 4px;text-align:center}
+.card .sub{text-align:center;margin:0 0 14px;font-family:'Parisienne',cursive;font-size:22px;opacity:.9}
+.card ol{padding-left:20px;margin:0 0 14px;line-height:1.6;font-size:15px}
+.card li{margin-bottom:8px}
+.card p{font-size:15px;line-height:1.6;margin:0 0 8px}.card .t{font-family:'Parisienne',cursive;font-weight:400;font-size:25px;margin-top:14px;color:var(--accent)}.card hr{border:0;border-top:1px dashed var(--accent);margin:16px 0}.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--ink);padding:12px 14px;font-size:15px;margin-bottom:10px}.opt:hover{background:var(--accent);color:#fff}.box{font-size:20px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hint">You’ve got a letter 💌</div>
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="flap"></div><div class="front"></div><div class="seal">🌸</div>
+  </div>
+  <p style="margin-top:22px;font-size:14px;opacity:.75">Tap the envelope to open</p>
+</div>
+
+<div id="letter">
+  <p class="to">To my dear little sister,</p>
+  <p>Who would have thought that the little girl I met when she was just 8 years old would become the wonderful young woman you are today?</p>
+  <p>For 10 years, I’ve had the privilege of watching you grow. We started as Bible teacher and student, but along the way, we became more than that. We became sisters in faith, walking alongside each other, growing spiritually, learning more about Jehovah, and encouraging one another in our journey with Him.</p>
+  <p>You became more than my student, more than my friend. You became my little sister.</p>
+  <p>I may not be your sister by blood, but I hope you know that you will always have a special place in my heart. I’ve always treated you as family because, to me, that’s exactly what you are.</p>
+  <p>As I begin another beautiful chapter of my life, I cannot imagine celebrating this special moment without you by my side. You have been part of my journey for so many years, and it would mean so much to have you be part of one of the most important days of my life.</p>
+  <p>So, I have one very special question for you...</p>
+  <div class="q">Will you be my flower girl? 🌸</div>
+  <div class="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+  <p>It would make my heart so happy to see you walking down the aisle, not just as my flower girl, but as someone who holds such a special place in my life.</p>
+  <p>Thank you for being part of my story. From the little girl I once knew to the young woman I now proudly call my sister, I am so grateful for you.</p>
+  <p>I love you, my little sister. And no matter how much time passes or how much life changes, you will always be family to me.</p>
+  <p class="sig from">With all my love,<br>Your Ate, always. ❤️</p>
+</div>
+
+<div class="overlay" id="terms">
+  <div class="card">
+    <h2>🌸 The flower girl agreement 🌸</h2>
+    <p class="sub">Terms &amp; conditions of being my flower girl</p>
+    <p>Before you officially say YES, please read and agree to the following terms and conditions:</p>
+    <p class="t">1. Forever love agreement 💗</p>
+    <p>You must love me forever and ever, no backing out! And you must promise that I will always be your favorite Ate, your go-to person, and your sister through all seasons of life. No replacing me, okay? HAHAHA!</p>
+    <p class="t">2. Beauty is your own responsibility 💄</p>
+    <p>Since your Ate is a budgetarian bride (HAHA!), you are responsible for your own makeup and personal beauty essentials on the wedding day. Please come prepared and bring your prettiest smile!</p>
+    <p class="t">3. DIY teamwork &amp; cooperation 🎀</p>
+    <p>You must be willing to help Ate with the wedding DIY preparations and, most importantly, cooperate with the other flower girls. Let’s work together, share ideas, and help one another to make everything beautiful!</p>
+    <p class="t">4. Full support, please! 🤍</p>
+    <p>Please continue to support me throughout this wedding journey. Your time, effort, encouragement, and little acts of kindness will mean so much to me. I may need your help along the way, and I hope I can count on you!</p>
+    <hr>
+    <p><em>By accepting this proposal, you agree to all four terms and conditions.</em></p>
+    <p>And remember, this isn’t just about being my flower girl. It’s about being part of one of the most special chapters of my life.</p>
+    <p class="t">So, do we have a deal? 🌷</p>
+    <div id="opts">
+      <button class="opt"><span class="box">☐</span> YES, I ACCEPT!</button>
+      <button class="opt"><span class="box">☐</span> YES NA YES, ATE! HAHAHA!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),stage=document.getElementById('stage'),letter=document.getElementById('letter');
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),terms=document.getElementById('terms');
+  for(var i=0;i<14;i++){var p=document.createElement('div');p.className='petal';p.textContent=i%2?'🌼':'🍂';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(p);}
+  function openEnv(){
+    env.classList.add('open');
+    setTimeout(function(){stage.style.display='none';letter.style.display='block';window.scrollTo(0,0);},800);
+  }
+  env.addEventListener('click',openEnv);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();}});
+  var swapped=false;
+  no.addEventListener('click',function(){
+    if(!swapped){swapped=true;no.textContent='Yes 💖';no.style.background='var(--accent)';no.style.color='#fff';no.style.border='0';no.style.padding='12px 30px';no.style.fontSize='18px';no.style.boxShadow='0 6px 16px var(--shadow)';}
+    else{terms.classList.add('show');}
+  });
+  yes.addEventListener('click',function(){terms.classList.add('show');});
+  document.getElementById('opts').addEventListener('click',function(e){
+    if(!e.target.closest('.opt'))return;
+    terms.classList.remove('show');
+    yes.textContent='Thank you, Ate loves you! 💖';
+    no.style.display='none';
+  });
+})();
+</script>
+</body>
+</html>
